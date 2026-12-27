@@ -17,7 +17,7 @@
 3. Start BookOrbit and open the **Web UI**.
 4. On the setup page, paste the token and create your account. This account is the administrator.
 5. Create a library and add its folder: choose **Browse** and pick your volume, or paste a path such as `/mnt/volumes/<volume name>/ebooks`. Separate libraries for ebooks, audiobooks and comics work best.
-6. If the volume is **Read-only**, turn on **Read-only library** in that library's **File updates** settings.
+6. If the volume is **Read-only**, turn on **Read-only library** in that library's **File updates** settings. If file updates are switched on without it, BookOrbit keeps trying to save your edits into the files, and only its log shows that this fails.
 
 ## Using BookOrbit
 
@@ -35,12 +35,21 @@ Enter the same address you open BookOrbit at in a browser. The device has to tru
 
 BookOrbit can import details and reading progress from Audiobookshelf, Calibre-Web Automated, Booklore and Grimmory. Scan your books into a library first. To import from a backup file, copy the file to a shared volume BookOrbit can read and enter its path, such as `/mnt/volumes/<volume name>/backup.audiobookshelf`.
 
+### Connecting other services
+
+When BookOrbit asks for the address of another service, such as a download client, Audiobookshelf or a single sign-on provider, enter one with an IP address or a domain. Addresses ending in `.local` do not work inside BookOrbit. HTTPS addresses of services on this server work, because BookOrbit trusts your server's certificate.
+
 ### Shared volumes
 
 - **Giving, changing, renaming or removing access restarts BookOrbit**, which takes a few seconds.
 - **If a volume is offline** — an unplugged drive, a network share that is down — BookOrbit keeps running, and the **Shared Volumes** health check names what is missing.
 - **Network shares have to be Read-only.** BookOrbit does not support writing to them.
-- **Renaming a volume moves its folder** from `/mnt/volumes/<old name>` to `/mnt/volumes/<new name>`, and BookOrbit does not follow it. Change the folder in each affected library's settings.
+- **Renaming a volume moves its folder** from `/mnt/volumes/<old name>` to `/mnt/volumes/<new name>`, and BookOrbit does not follow it: the affected books show as missing. The simplest fix is to rename the volume back and scan the libraries. To keep the new name, do this for each affected library:
+  1. Edit the library and **add** the new folder. **Leave the old folder in the list**, and save.
+  2. Wait for the scan to finish and check that the books are no longer missing.
+  3. Edit the library again, remove the old folder, and save.
+
+  Never swap the old folder for the new one in a single step. BookOrbit then deletes those books from its database, with their reading progress, notes, highlights and ratings, and adds them again as new books. The files themselves are not touched.
 - **Back the volume up separately.** A backup of BookOrbit does not include your books; select the volume itself when you create a StartOS backup.
 
 ### Privacy
