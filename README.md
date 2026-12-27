@@ -60,7 +60,7 @@ Three volumes of its own, plus every shared volume granted to it.
 
 **Books are read from shared volumes only.** BookOrbit's folder picker opens at `/mnt/volumes` and can't leave it. Other packages that mount shared volumes at `/mnt/volumes/<name>`, such as Chaptarr and Kavita, see the same file at the same path.
 
-**A rename moves the mount point.** Renaming a shared volume mounts it at the new name on the next start, while BookOrbit's libraries still name the old path and report their books as missing. The repair is manual (see `instructions.md`).
+**A rename moves the mount point.** Renaming a shared volume mounts it at the new name on the next start, while BookOrbit's libraries still name the old path and report their books as missing. Renaming the volume back and scanning restores them. To keep the new name, the new folder has to be added to each library beside the old one, scanned, and only then the old one removed (see `instructions.md`). Replacing the folder in one step deletes its rows from the database, and the books' progress, notes, highlights and ratings with them, because BookOrbit ties every book to its library folder.
 
 **A read-write grant is writable as uid 1000.** Files another service stored under a different owner without group or world write access can be read but not changed by BookOrbit.
 
@@ -163,11 +163,11 @@ A restore brings back accounts, libraries, reading progress, covers, settings an
 ## Limitations and Differences
 
 1. **No generated read-aloud and no Kokoro voices.** Upstream runs these as separate worker containers, which this package does not include. Books that already contain their narration are unaffected.
-2. **Network shares must be read-only.** Upstream does not support writing to SMB or CIFS shares. Grant such a volume read-only and turn on BookOrbit's **Read-only library** setting for it.
+2. **Network shares must be read-only.** Upstream does not support writing to SMB or CIFS shares. Grant such a volume read-only and turn on BookOrbit's **Read-only library** setting for it. On any read-only volume, a library that has file updates switched on (they are off by default) and not this setting saves an edit in the database but fails to write it into the file, with `EROFS` in the service log and no message to the user.
 3. **The Library Dock's folder can't be reached from outside.** It is on the package's own volume, so files enter it by upload or from a book request, not by copying them into a folder.
-4. **Download clients and indexers are not connected automatically.** qBittorrent, NZBGet, Prowlarr and others are added by hand in BookOrbit.
+4. **Download clients and indexers are not connected automatically.** qBittorrent, NZBGet, Prowlarr and others are added by hand in BookOrbit, by IP address or domain. mDNS (`.local`) names do not resolve inside the container.
 5. **The version is changed by updating the service in StartOS.** BookOrbit's own notice about a new version can appear before the package has it.
-6. **Renaming a shared volume is not followed.** Libraries keep the old path until it is changed by hand.
+6. **Renaming a shared volume is not followed.** Libraries keep the old path until the new folder is added by hand, and replacing the old folder in one step loses reading data (see [Volume and Data Layout](#volume-and-data-layout)).
 
 ---
 
