@@ -74,7 +74,7 @@ One model, `store.json` on the `startos` volume. BookOrbit has no configuration 
 | `jwtSecret`                                           | Install         | `JWT_SECRET`, which signs sessions                                                                 |
 | `setupToken`                                          | Install         | `SETUP_BOOTSTRAP_TOKEN`                                                                            |
 | `emailKey`, `migrationKey`, `bookRequestKey`, `aiKey` | Install         | `EMAIL_`, `MIGRATION_`, `BOOK_REQUEST_` and `AI_ENCRYPTION_KEY`                                    |
-| `primaryUrl`                                          | Set Primary URL | `APP_URL` and `CLIENT_URL`, as an origin. While it is unset or gone, the preferred address is used |
+| `primaryUrl`                                          | Set Primary URL | `APP_URL` and `CLIENT_URL`, as an origin. A new port on the same host is followed. While it is unset or its host is gone, the preferred address is used |
 
 Generated values are written once and never rotated. **Do not edit them by hand:** the encryption keys are the only way to read the email, import, download-client and AI credentials stored in the database, and PostgreSQL keeps the password it was created with.
 
@@ -141,7 +141,7 @@ Two tasks, both on this service's own page.
 | Task             | Raised when                                                      | Severity | Cleared by                                                                          |
 | ---------------- | ---------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------- |
 | Show Setup Token | Fresh install. Never on an update or a restore                   | critical | Running the action                                                                  |
-| Set Primary URL  | No primary URL is chosen, or the chosen address no longer exists | optional | Choosing an address, or the chosen one returning. It comes back if the address goes |
+| Set Primary URL  | No primary URL is chosen, or its host is no longer one of the interface's addresses. A new port alone doesn't raise it | optional | Choosing an address, or the chosen host returning. It comes back if the host goes |
 
 ## Health Checks
 
@@ -160,6 +160,8 @@ The database is dumped with `pg_dump` and replayed into a new cluster on restore
 
 A restore brings back accounts, libraries, reading progress, covers, settings and every secret. A restored shared volume is a new volume without grants, so BookOrbit has to be given access again. If the volume has the same name, the libraries find their books at the same path.
 
+Uninstalling removes BookOrbit's grants, so a volume that was never lost needs its access given back too. StartOS can give the restored service a different port and does not restore its domains: the primary URL follows a new port by itself, but apps, e-readers and a sign-on provider keep the old address.
+
 ## Limitations and Differences
 
 1. **No generated read-aloud and no Kokoro voices.** Upstream runs these as separate worker containers, which this package does not include. Books that already contain their narration are unaffected.
@@ -168,6 +170,7 @@ A restore brings back accounts, libraries, reading progress, covers, settings an
 4. **Download clients and indexers are not connected automatically.** qBittorrent, NZBGet, Prowlarr and others are added by hand in BookOrbit, by IP address or domain. mDNS (`.local`) names do not resolve inside the container.
 5. **The version is changed by updating the service in StartOS.** BookOrbit's own notice about a new version can appear before the package has it.
 6. **Renaming a shared volume is not followed.** Libraries keep the old path until the new folder is added by hand, and replacing the old folder in one step loses reading data (see [Volume and Data Layout](#volume-and-data-layout)).
+7. **Upstream options that exist only as environment variables can't be changed.** These include `TZ`, so the server's time zone is UTC: scheduled library scans and the hours story guides may be built in run on UTC. The Cloudflare Turnstile check on magic links and the public demo mode are not available either.
 
 ---
 

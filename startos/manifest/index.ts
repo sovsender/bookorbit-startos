@@ -16,7 +16,7 @@ export const manifest = setupManifest({
     bookorbit: {
       source: {
         dockerTag:
-          'ghcr.io/bookorbit/bookorbit:3.13.0@sha256:35efa51e56a50dc37df2d864da497395f3900cf8dd747ce8d8dc12e721b3d898',
+          'ghcr.io/bookorbit/bookorbit:3.14.0@sha256:7311c33f36776d505b85e865b7a79e34590bfc9bdba1c02e2b87ee817ea067e4',
       },
       arch: ['x86_64', 'aarch64'],
     },
