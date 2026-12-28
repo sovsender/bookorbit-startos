@@ -54,9 +54,10 @@ When BookOrbit asks for the address of another service, such as a download clien
 
 ### Privacy
 
-BookOrbit fetches book details and covers itself, and contacts any service you connect, such as Hardcover, Readwise or a download source, so those services see your server's address. If you publish BookOrbit through a tunnel to keep your home IP private, send its outbound traffic through that tunnel too. If you use a tunnel for another reason, there is nothing to change.
+BookOrbit fetches book details and covers itself, and contacts any service you connect, such as Hardcover, Readwise or a download source, so those services see your server's address. The same goes for Audible, and for Goodreads if you turn it on, when someone asks for suggestions under **Discover**. If you publish BookOrbit through a tunnel to keep your home IP private, send its outbound traffic through that tunnel too. If you use a tunnel for another reason, there is nothing to change.
 
 ## Limitations
 
 - Creating narration for a book, and the Kokoro voices, need extra servers this service does not include. Books that already contain their narration play normally.
 - Files reach the **Library Dock** by uploading them in the web interface. Its folder can't be opened from other services or devices.
+- Times you set for scheduled library scans and for building story guides are in UTC, not your local time.

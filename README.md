@@ -168,6 +168,7 @@ A restore brings back accounts, libraries, reading progress, covers, settings an
 4. **Download clients and indexers are not connected automatically.** qBittorrent, NZBGet, Prowlarr and others are added by hand in BookOrbit, by IP address or domain. mDNS (`.local`) names do not resolve inside the container.
 5. **The version is changed by updating the service in StartOS.** BookOrbit's own notice about a new version can appear before the package has it.
 6. **Renaming a shared volume is not followed.** Libraries keep the old path until the new folder is added by hand, and replacing the old folder in one step loses reading data (see [Volume and Data Layout](#volume-and-data-layout)).
+7. **Upstream options that exist only as environment variables can't be changed.** These include `TZ`, so the server's time zone is UTC: scheduled library scans and the hours story guides may be built in run on UTC. The Cloudflare Turnstile check on magic links and the public demo mode are not available either.
 
 ---
 
