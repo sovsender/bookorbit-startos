@@ -52,6 +52,12 @@ When BookOrbit asks for the address of another service, such as a download clien
   Never swap the old folder for the new one in a single step. BookOrbit then deletes those books from its database, with their reading progress, notes, highlights and ratings, and adds them again as new books. The files themselves are not touched.
 - **Back the volume up separately.** A backup of BookOrbit does not include your books; select the volume itself when you create a StartOS backup.
 
+### After restoring a backup
+
+1. Give BookOrbit access to its shared volume again, on this service's **Shared Volumes** tab. Your libraries find their books by themselves if the volume has the same name as before.
+2. If you used a domain for BookOrbit, add it again. StartOS does not restore domains.
+3. Open the **Web UI** and compare its address with the one you used before. StartOS may have given BookOrbit a new port. If so, enter the new address in your phone apps, Kobo, KOReader and OPDS readers, and in your sign-on provider.
+
 ### Privacy
 
 BookOrbit fetches book details and covers itself, and contacts any service you connect, such as Hardcover, Readwise or a download source, so those services see your server's address. The same goes for Audible, and for Goodreads if you turn it on, when someone asks for suggestions under **Discover**. If you publish BookOrbit through a tunnel to keep your home IP private, send its outbound traffic through that tunnel too. If you use a tunnel for another reason, there is nothing to change.
